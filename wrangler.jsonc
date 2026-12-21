@@ -1,0 +1,15 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "claimcheck",
+  "main": "dist/worker.js",
+  "compatibility_date": "2025-05-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS"
+  },
+  "vars": {
+    "NEBIUS_MODEL": "nvidia/Nemotron-3.5-Super-VL",
+    "NEBIUS_BASE_URL": "https://api.studio.nebius.com/v1",
+    "COMPOSIO_DRAFT_ACTION": "GMAIL_CREATE_EMAIL_DRAFT"
+  }
+}

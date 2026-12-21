@@ -1,0 +1,300 @@
+{
+  "estimateId": "EST-2026-10588",
+  "claimNumber": "CLM-2026-089037",
+  "caseId": "case-planted-fraud",
+  "insurer": "Synthetic Mutual Insurance (demo)",
+  "shop": "Northgate Auto Body (synthetic)",
+  "vehicle": {
+    "year": 2022,
+    "make": "Honda",
+    "model": "CR-V EX",
+    "color": "Sonic Gray Pearl",
+    "vin": "SYNTH-2HKRW2H50NH000002",
+    "odometer": 28744
+  },
+  "lossType": "Collision - scraped fixed object while parking",
+  "dateOfLoss": "2026-12-12",
+  "estimateDate": "2026-12-14",
+  "laborRates": {
+    "body": 62.0,
+    "refinish": 58.0,
+    "note": "Lines 3-4 billed at $80.00/hr body rate"
+  },
+  "lineItems": [
+    {
+      "lineNo": 1,
+      "code": "FNDR-FR-RPR",
+      "description": "Fender, front right - repair scrape/abrasion",
+      "category": "Body Labor",
+      "qty": 1,
+      "unitPrice": 0,
+      "laborHours": 3.0,
+      "laborRate": 62.0,
+      "lineTotal": 186.0
+    },
+    {
+      "lineNo": 2,
+      "code": "FNDR-FR-REF",
+      "description": "Fender, front right - refinish",
+      "category": "Refinish",
+      "qty": 1,
+      "unitPrice": 0,
+      "laborHours": 2.6,
+      "laborRate": 58.0,
+      "lineTotal": 150.8
+    },
+    {
+      "lineNo": 3,
+      "code": "BMP-FR-RI",
+      "description": "Front bumper cover - R&I",
+      "category": "Body Labor",
+      "qty": 1,
+      "unitPrice": 0,
+      "laborHours": 3.0,
+      "laborRate": 80.0,
+      "lineTotal": 240.0
+    },
+    {
+      "lineNo": 4,
+      "code": "BMP-FR-RI",
+      "description": "Front bumper cover - R&I",
+      "category": "Body Labor",
+      "qty": 1,
+      "unitPrice": 0,
+      "laborHours": 3.0,
+      "laborRate": 80.0,
+      "lineTotal": 240.0
+    },
+    {
+      "lineNo": 5,
+      "code": "HLMP-FR-OEM",
+      "description": "Headlamp assembly, front right (OEM)",
+      "category": "Parts",
+      "qty": 1,
+      "unitPrice": 1450.0,
+      "laborHours": 0,
+      "laborRate": 0,
+      "lineTotal": 1450.0
+    },
+    {
+      "lineNo": 6,
+      "code": "HLMP-FR-RI",
+      "description": "Headlamp assembly, front right - R&I",
+      "category": "Body Labor",
+      "qty": 1,
+      "unitPrice": 0,
+      "laborHours": 0.6,
+      "laborRate": 62.0,
+      "lineTotal": 37.2
+    },
+    {
+      "lineNo": 7,
+      "code": "PSNS-RR-OEM",
+      "description": "Rear parking sensor, outer right - replace & program",
+      "category": "Parts",
+      "qty": 1,
+      "unitPrice": 548.0,
+      "laborHours": 2.0,
+      "laborRate": 68.5,
+      "lineTotal": 685.0
+    },
+    {
+      "lineNo": 8,
+      "code": "BLND-DR-FR",
+      "description": "Door, front right - blend adjacent panel",
+      "category": "Refinish",
+      "qty": 1,
+      "unitPrice": 0,
+      "laborHours": 1.5,
+      "laborRate": 58.0,
+      "lineTotal": 87.0
+    },
+    {
+      "lineNo": 9,
+      "code": "MAT-PAINT",
+      "description": "Paint & refinish materials",
+      "category": "Materials",
+      "qty": 1,
+      "unitPrice": 132.4,
+      "laborHours": 0,
+      "laborRate": 0,
+      "lineTotal": 132.4
+    },
+    {
+      "lineNo": 10,
+      "code": "SCAN-PRE",
+      "description": "Pre-repair diagnostic scan",
+      "category": "Sublet",
+      "qty": 1,
+      "unitPrice": 95.0,
+      "laborHours": 0,
+      "laborRate": 0,
+      "lineTotal": 95.0
+    },
+    {
+      "lineNo": 11,
+      "code": "FNDR-FR-LINR",
+      "description": "Fender liner, front right - R&I",
+      "category": "Body Labor",
+      "qty": 1,
+      "unitPrice": 0,
+      "laborHours": 1.2,
+      "laborRate": 62.0,
+      "lineTotal": 74.4
+    },
+    {
+      "lineNo": 12,
+      "code": "BMP-FR-BLND",
+      "description": "Front bumper cover - blend adjacent panel",
+      "category": "Refinish",
+      "qty": 1,
+      "unitPrice": 0,
+      "laborHours": 2.2,
+      "laborRate": 58.0,
+      "lineTotal": 127.6
+    },
+    {
+      "lineNo": 13,
+      "code": "MLDG-FR-FNDR",
+      "description": "Fender moulding / wheel opening, front right - replace",
+      "category": "Parts",
+      "qty": 1,
+      "unitPrice": 68.5,
+      "laborHours": 0.4,
+      "laborRate": 62.0,
+      "lineTotal": 93.3
+    },
+    {
+      "lineNo": 14,
+      "code": "SCAN-POST",
+      "description": "Post-repair diagnostic scan",
+      "category": "Sublet",
+      "qty": 1,
+      "unitPrice": 95.0,
+      "laborHours": 0,
+      "laborRate": 0,
+      "lineTotal": 95.0
+    },
+    {
+      "lineNo": 15,
+      "code": "CORR-PROT",
+      "description": "Corrosion protection / cavity wax",
+      "category": "Materials",
+      "qty": 1,
+      "unitPrice": 18.5,
+      "laborHours": 0.3,
+      "laborRate": 62.0,
+      "lineTotal": 37.1
+    },
+    {
+      "lineNo": 16,
+      "code": "TINT-CLR",
+      "description": "Color tint & clear coat materials",
+      "category": "Materials",
+      "qty": 1,
+      "unitPrice": 58.3,
+      "laborHours": 0,
+      "laborRate": 0,
+      "lineTotal": 58.3
+    },
+    {
+      "lineNo": 17,
+      "code": "COVER-PROT",
+      "description": "Cover vehicle / final detail & clean",
+      "category": "Body Labor",
+      "qty": 1,
+      "unitPrice": 0,
+      "laborHours": 1.0,
+      "laborRate": 62.0,
+      "lineTotal": 62.0
+    },
+    {
+      "lineNo": 18,
+      "code": "HAZ-WASTE",
+      "description": "Hazardous waste & shop supplies",
+      "category": "Materials",
+      "qty": 1,
+      "unitPrice": 32.0,
+      "laborHours": 0,
+      "laborRate": 0,
+      "lineTotal": 32.0
+    },
+    {
+      "lineNo": 19,
+      "code": "ALIGN-CHK",
+      "description": "Wheel alignment check (front right impact area)",
+      "category": "Sublet",
+      "qty": 1,
+      "unitPrice": 89.95,
+      "laborHours": 0,
+      "laborRate": 0,
+      "lineTotal": 89.95
+    },
+    {
+      "lineNo": 20,
+      "code": "SUPPLY-MISC",
+      "description": "Clips, retainers & masking supplies",
+      "category": "Materials",
+      "qty": 1,
+      "unitPrice": 94.35,
+      "laborHours": 0,
+      "laborRate": 0,
+      "lineTotal": 94.35
+    },
+    {
+      "lineNo": 21,
+      "code": "FLEX-ADD",
+      "description": "Flex additive & adhesion promoter",
+      "category": "Materials",
+      "qty": 1,
+      "unitPrice": 63.6,
+      "laborHours": 0,
+      "laborRate": 0,
+      "lineTotal": 63.6
+    },
+    {
+      "lineNo": 22,
+      "code": "FNDR-FR-EDGE",
+      "description": "Fender, front right - edge chip repair & de-nib",
+      "category": "Body Labor",
+      "qty": 1,
+      "unitPrice": 0,
+      "laborHours": 1.5,
+      "laborRate": 62.0,
+      "lineTotal": 93.0
+    },
+    {
+      "lineNo": 23,
+      "code": "LMP-FR-AIM",
+      "description": "Headlamp aiming / electrical function check",
+      "category": "Body Labor",
+      "qty": 1,
+      "unitPrice": 0,
+      "laborHours": 1.0,
+      "laborRate": 62.0,
+      "lineTotal": 62.0
+    },
+    {
+      "lineNo": 24,
+      "code": "MASK-JAMB",
+      "description": "Mask jambs & openings",
+      "category": "Refinish",
+      "qty": 1,
+      "unitPrice": 0,
+      "laborHours": 0.5,
+      "laborRate": 58.0,
+      "lineTotal": 29.0
+    }
+  ],
+  "totals": {
+    "partsTotal": 2346.45,
+    "materialsTotal": 399.15,
+    "laborTotal": 1569.4,
+    "laborHoursTotal": 23.8,
+    "subtotal": 4315.0,
+    "tax": 0.0,
+    "grandTotal": 4315.0
+  },
+  "synthetic": true,
+  "notice": "SYNTHETIC DEMO DATA - planted fraud patterns for benchmarking; not a real claim."
+}

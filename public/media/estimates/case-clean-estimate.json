@@ -1,0 +1,233 @@
+{
+  "estimateId": "EST-2026-10471",
+  "claimNumber": "CLM-2026-088412",
+  "caseId": "case-clean",
+  "insurer": "Synthetic Mutual Insurance (demo)",
+  "shop": "Lakeshore Collision Center (synthetic)",
+  "vehicle": {
+    "year": 2021,
+    "make": "Toyota",
+    "model": "Camry SE",
+    "color": "Midnight Black Metallic",
+    "vin": "SYNTH-4T1G11AK0MU000001",
+    "odometer": 41208
+  },
+  "lossType": "Collision - backed into fixed post",
+  "dateOfLoss": "2026-12-09",
+  "estimateDate": "2026-12-11",
+  "laborRates": {
+    "body": 62.0,
+    "refinish": 58.0
+  },
+  "lineItems": [
+    {
+      "lineNo": 1,
+      "code": "QPNL-RL-RPR",
+      "description": "Quarter panel, rear left - repair dent (metal work)",
+      "category": "Body Labor",
+      "qty": 1,
+      "unitPrice": 0,
+      "laborHours": 4.5,
+      "laborRate": 62.0,
+      "lineTotal": 279.0
+    },
+    {
+      "lineNo": 2,
+      "code": "QPNL-RL-REF",
+      "description": "Quarter panel, rear left - refinish",
+      "category": "Refinish",
+      "qty": 1,
+      "unitPrice": 0,
+      "laborHours": 3.2,
+      "laborRate": 58.0,
+      "lineTotal": 185.6
+    },
+    {
+      "lineNo": 3,
+      "code": "TLMP-RL-OEM",
+      "description": "Tail lamp assembly, rear left (OEM)",
+      "category": "Parts",
+      "qty": 1,
+      "unitPrice": 286.4,
+      "laborHours": 0,
+      "laborRate": 0,
+      "lineTotal": 286.4
+    },
+    {
+      "lineNo": 4,
+      "code": "TLMP-RL-RI",
+      "description": "Tail lamp assembly, rear left - R&I",
+      "category": "Body Labor",
+      "qty": 1,
+      "unitPrice": 0,
+      "laborHours": 0.5,
+      "laborRate": 62.0,
+      "lineTotal": 31.0
+    },
+    {
+      "lineNo": 5,
+      "code": "BMP-RR-RI",
+      "description": "Rear bumper cover - R&I for quarter panel access",
+      "category": "Body Labor",
+      "qty": 1,
+      "unitPrice": 0,
+      "laborHours": 1.8,
+      "laborRate": 62.0,
+      "lineTotal": 111.6
+    },
+    {
+      "lineNo": 6,
+      "code": "QPNL-RL-BLND",
+      "description": "Rear bumper cover - blend adjacent panel",
+      "category": "Refinish",
+      "qty": 1,
+      "unitPrice": 0,
+      "laborHours": 1.4,
+      "laborRate": 58.0,
+      "lineTotal": 81.2
+    },
+    {
+      "lineNo": 7,
+      "code": "MLDG-RL-QTR",
+      "description": "Quarter panel moulding, rear left - replace",
+      "category": "Parts",
+      "qty": 1,
+      "unitPrice": 74.25,
+      "laborHours": 0.3,
+      "laborRate": 62.0,
+      "lineTotal": 92.85
+    },
+    {
+      "lineNo": 8,
+      "code": "MAT-PAINT",
+      "description": "Paint & refinish materials",
+      "category": "Materials",
+      "qty": 1,
+      "unitPrice": 148.6,
+      "laborHours": 0,
+      "laborRate": 0,
+      "lineTotal": 148.6
+    },
+    {
+      "lineNo": 9,
+      "code": "CORR-PROT",
+      "description": "Corrosion protection / cavity wax",
+      "category": "Materials",
+      "qty": 1,
+      "unitPrice": 18.5,
+      "laborHours": 0.3,
+      "laborRate": 62.0,
+      "lineTotal": 37.1
+    },
+    {
+      "lineNo": 10,
+      "code": "SCAN-POST",
+      "description": "Post-repair diagnostic scan",
+      "category": "Sublet",
+      "qty": 1,
+      "unitPrice": 95.0,
+      "laborHours": 0,
+      "laborRate": 0,
+      "lineTotal": 95.0
+    },
+    {
+      "lineNo": 11,
+      "code": "LMP-RR-AIM",
+      "description": "Rear lamp aiming / electrical function check",
+      "category": "Body Labor",
+      "qty": 1,
+      "unitPrice": 0,
+      "laborHours": 0.5,
+      "laborRate": 62.0,
+      "lineTotal": 31.0
+    },
+    {
+      "lineNo": 12,
+      "code": "PNL-PULL",
+      "description": "Setup & measure - quarter panel dent pull",
+      "category": "Body Labor",
+      "qty": 1,
+      "unitPrice": 0,
+      "laborHours": 2.0,
+      "laborRate": 62.0,
+      "lineTotal": 124.0
+    },
+    {
+      "lineNo": 13,
+      "code": "TINT-CLR",
+      "description": "Color tint & clear coat materials",
+      "category": "Materials",
+      "qty": 1,
+      "unitPrice": 64.55,
+      "laborHours": 0,
+      "laborRate": 0,
+      "lineTotal": 64.55
+    },
+    {
+      "lineNo": 14,
+      "code": "HAZ-WASTE",
+      "description": "Hazardous waste & shop supplies",
+      "category": "Materials",
+      "qty": 1,
+      "unitPrice": 32.0,
+      "laborHours": 0,
+      "laborRate": 0,
+      "lineTotal": 32.0
+    },
+    {
+      "lineNo": 15,
+      "code": "WSTRIP-RL",
+      "description": "Quarter glass weatherstrip, rear left - R&I",
+      "category": "Body Labor",
+      "qty": 1,
+      "unitPrice": 0,
+      "laborHours": 1.0,
+      "laborRate": 62.0,
+      "lineTotal": 62.0
+    },
+    {
+      "lineNo": 16,
+      "code": "SUPPLY-MISC",
+      "description": "Clips, retainers & masking supplies",
+      "category": "Materials",
+      "qty": 1,
+      "unitPrice": 50.0,
+      "laborHours": 0,
+      "laborRate": 0,
+      "lineTotal": 50.0
+    },
+    {
+      "lineNo": 17,
+      "code": "COVER-PROT",
+      "description": "Cover vehicle / final detail & clean",
+      "category": "Body Labor",
+      "qty": 1,
+      "unitPrice": 0,
+      "laborHours": 1.0,
+      "laborRate": 62.0,
+      "lineTotal": 62.0
+    },
+    {
+      "lineNo": 18,
+      "code": "FLEX-ADD",
+      "description": "Flex additive & adhesion promoter",
+      "category": "Materials",
+      "qty": 1,
+      "unitPrice": 66.1,
+      "laborHours": 0,
+      "laborRate": 0,
+      "lineTotal": 66.1
+    }
+  ],
+  "totals": {
+    "partsTotal": 455.65,
+    "materialsTotal": 379.75,
+    "laborTotal": 1004.6,
+    "laborHoursTotal": 16.5,
+    "subtotal": 1840.0,
+    "tax": 0.0,
+    "grandTotal": 1840.0
+  },
+  "synthetic": true,
+  "notice": "SYNTHETIC DEMO DATA - not a real claim, vehicle, insurer or shop."
+}

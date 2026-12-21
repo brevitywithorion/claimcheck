@@ -1,0 +1,201 @@
+{
+  "estimateId": "EST-2026-10602",
+  "claimNumber": "CLM-2026-089455",
+  "caseId": "case-partial-evidence",
+  "insurer": "Synthetic Mutual Insurance (demo)",
+  "shop": "Prairie Hail Repair Co. (synthetic)",
+  "vehicle": {
+    "year": 2020,
+    "make": "Subaru",
+    "model": "Outback Premium",
+    "color": "Ice Silver Metallic",
+    "vin": "SYNTH-4S4BTACC0L3000003",
+    "odometer": 53890
+  },
+  "lossType": "Comprehensive - hail",
+  "dateOfLoss": "2026-12-15",
+  "estimateDate": "2026-12-17",
+  "laborRates": {
+    "body": 62.0,
+    "refinish": 58.0,
+    "pdr": 75.0
+  },
+  "lineItems": [
+    {
+      "lineNo": 1,
+      "code": "HOOD-PDR",
+      "description": "Hood - paintless dent repair, hail (approx. 22 dents)",
+      "category": "Body Labor",
+      "qty": 1,
+      "unitPrice": 0,
+      "laborHours": 9.5,
+      "laborRate": 75.0,
+      "lineTotal": 712.5
+    },
+    {
+      "lineNo": 2,
+      "code": "HOOD-REF",
+      "description": "Hood - refinish",
+      "category": "Refinish",
+      "qty": 1,
+      "unitPrice": 0,
+      "laborHours": 3.8,
+      "laborRate": 58.0,
+      "lineTotal": 220.4
+    },
+    {
+      "lineNo": 3,
+      "code": "ROOF-PDR",
+      "description": "Roof panel - paintless dent repair, hail (approx. 30 dents)",
+      "category": "Body Labor",
+      "qty": 1,
+      "unitPrice": 0,
+      "laborHours": 14.0,
+      "laborRate": 75.0,
+      "lineTotal": 1050.0
+    },
+    {
+      "lineNo": 4,
+      "code": "ROOF-REF",
+      "description": "Roof panel - refinish",
+      "category": "Refinish",
+      "qty": 1,
+      "unitPrice": 0,
+      "laborHours": 4.6,
+      "laborRate": 58.0,
+      "lineTotal": 266.8
+    },
+    {
+      "lineNo": 5,
+      "code": "HDLNR-RI",
+      "description": "Headliner - R&I for roof PDR access",
+      "category": "Body Labor",
+      "qty": 1,
+      "unitPrice": 0,
+      "laborHours": 3.2,
+      "laborRate": 62.0,
+      "lineTotal": 198.4
+    },
+    {
+      "lineNo": 6,
+      "code": "MAT-PAINT",
+      "description": "Paint & refinish materials",
+      "category": "Materials",
+      "qty": 1,
+      "unitPrice": 176.3,
+      "laborHours": 0,
+      "laborRate": 0,
+      "lineTotal": 176.3
+    },
+    {
+      "lineNo": 7,
+      "code": "SCAN-POST",
+      "description": "Post-repair diagnostic scan",
+      "category": "Sublet",
+      "qty": 1,
+      "unitPrice": 95.0,
+      "laborHours": 0,
+      "laborRate": 0,
+      "lineTotal": 95.0
+    },
+    {
+      "lineNo": 8,
+      "code": "HAZ-WASTE",
+      "description": "Hazardous waste & shop supplies",
+      "category": "Materials",
+      "qty": 1,
+      "unitPrice": 32.0,
+      "laborHours": 0,
+      "laborRate": 0,
+      "lineTotal": 32.0
+    },
+    {
+      "lineNo": 9,
+      "code": "COVER-PROT",
+      "description": "Cover vehicle / final detail & clean",
+      "category": "Body Labor",
+      "qty": 1,
+      "unitPrice": 0,
+      "laborHours": 1.0,
+      "laborRate": 62.0,
+      "lineTotal": 62.0
+    },
+    {
+      "lineNo": 10,
+      "code": "ANT-ROOF",
+      "description": "Roof antenna / shark fin - R&I",
+      "category": "Body Labor",
+      "qty": 1,
+      "unitPrice": 0,
+      "laborHours": 0.5,
+      "laborRate": 62.0,
+      "lineTotal": 31.0
+    },
+    {
+      "lineNo": 11,
+      "code": "RAIL-RF",
+      "description": "Roof rail covers - R&I (both sides)",
+      "category": "Body Labor",
+      "qty": 1,
+      "unitPrice": 0,
+      "laborHours": 1.2,
+      "laborRate": 62.0,
+      "lineTotal": 74.4
+    },
+    {
+      "lineNo": 12,
+      "code": "SUPPLY-MISC",
+      "description": "Clips, retainers & masking supplies",
+      "category": "Materials",
+      "qty": 1,
+      "unitPrice": 46.6,
+      "laborHours": 0,
+      "laborRate": 0,
+      "lineTotal": 46.6
+    },
+    {
+      "lineNo": 13,
+      "code": "WASH-INSP",
+      "description": "Pre-inspection wash & hail mapping",
+      "category": "Body Labor",
+      "qty": 1,
+      "unitPrice": 0,
+      "laborHours": 1.0,
+      "laborRate": 62.0,
+      "lineTotal": 62.0
+    },
+    {
+      "lineNo": 14,
+      "code": "FLEX-ADD",
+      "description": "Flex additive & adhesion promoter",
+      "category": "Materials",
+      "qty": 1,
+      "unitPrice": 30.6,
+      "laborHours": 0,
+      "laborRate": 0,
+      "lineTotal": 30.6
+    },
+    {
+      "lineNo": 15,
+      "code": "SEAM-SEAL",
+      "description": "Roof seam sealer touch-up",
+      "category": "Materials",
+      "qty": 1,
+      "unitPrice": 62.0,
+      "laborHours": 0,
+      "laborRate": 0,
+      "lineTotal": 62.0
+    }
+  ],
+  "totals": {
+    "partsTotal": 95.0,
+    "materialsTotal": 347.5,
+    "laborTotal": 2677.5,
+    "laborHoursTotal": 38.8,
+    "subtotal": 3120.0,
+    "tax": 0.0,
+    "grandTotal": 3120.0
+  },
+  "synthetic": true,
+  "notice": "SYNTHETIC DEMO DATA - not a real claim, vehicle, insurer or shop."
+}

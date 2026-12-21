@@ -1,0 +1,578 @@
+{
+  "schemaVersion": "1.0",
+  "dataset": "ClaimCheck synthetic claim benchmark",
+  "generatedBy": "Aegis (Data & QA)",
+  "generatedAt": "2026-12-21",
+  "synthetic": true,
+  "notice": "All claims, vehicles, VINs, insurers, shops and photos are synthetic and fictional. Reference price ranges are benchmark reference values for evaluation, not live quotes.",
+  "currency": "USD",
+  "lineTotalFormula": "qty * unitPrice + laborHours * laborRate",
+  "flagTypes": {
+    "phantom_part": "Line item has no supporting damage in any submitted photo.",
+    "duplicate_labor": "Same operation billed more than once.",
+    "inflated_price": "Part/labor priced above the cited reference range.",
+    "needs_photo_verification": "Line item concerns an area not covered by any submitted photo; cannot confirm or deny."
+  },
+  "cases": [
+    {
+      "caseId": "case-clean",
+      "title": "Rear-left quarter panel dent + tail lamp crack (clean claim)",
+      "claimNumber": "CLM-2026-088412",
+      "estimateId": "EST-2026-10471",
+      "vehicle": {
+        "year": 2021,
+        "make": "Toyota",
+        "model": "Camry SE",
+        "color": "Midnight Black Metallic",
+        "vin": "SYNTH-4T1G11AK0MU000001",
+        "odometer": 41208
+      },
+      "lossType": "Collision - backed into fixed post",
+      "inspectionCard": "photos/case-clean-inspection-card.png",
+      "photos": [
+        {
+          "photoId": "P1",
+          "file": "photos/case-clean-photo-01-rl-quarter-dent.png",
+          "exifTimestamp": "2026-12-10 09:14:22",
+          "shows": [
+            "quarter panel, rear left: dent ~9 cm"
+          ],
+          "damageVisible": true
+        },
+        {
+          "photoId": "P2",
+          "file": "photos/case-clean-photo-02-rl-tail-lamp-crack.png",
+          "exifTimestamp": "2026-12-10 09:16:05",
+          "shows": [
+            "tail lamp, rear left: cracked lens"
+          ],
+          "damageVisible": true
+        },
+        {
+          "photoId": "P3",
+          "file": "photos/case-clean-photo-03-rear-overview.png",
+          "exifTimestamp": "2026-12-10 09:18:41",
+          "shows": [
+            "rear overview: bumper cover and RR quarter intact"
+          ],
+          "damageVisible": false
+        }
+      ],
+      "estimate": {
+        "json": "estimates/case-clean-estimate.json",
+        "pdf": "estimates/case-clean-estimate.pdf",
+        "lineItemCount": 18
+      },
+      "observedDamage": [
+        "Quarter panel, rear left (dent)",
+        "Tail lamp, rear left (cracked lens)"
+      ],
+      "observedUndamaged": [
+        "Rear bumper cover",
+        "Quarter panel, rear right",
+        "Front end / headlamps",
+        "Roof / hood"
+      ],
+      "expected": {
+        "verdict": "approve",
+        "flagCount": 0,
+        "flags": [],
+        "billedTotal": 1840.0,
+        "verifiedTotal": 1840.0,
+        "flaggedOvercharge": 0.0,
+        "lineAssessments": [
+          {
+            "lineNo": 1,
+            "status": "supported",
+            "evidence": [
+              "P1"
+            ]
+          },
+          {
+            "lineNo": 2,
+            "status": "supported",
+            "evidence": [
+              "P1"
+            ]
+          },
+          {
+            "lineNo": 3,
+            "status": "supported",
+            "evidence": [
+              "P2"
+            ]
+          },
+          {
+            "lineNo": 4,
+            "status": "supported",
+            "evidence": [
+              "P2"
+            ]
+          },
+          {
+            "lineNo": 5,
+            "status": "supported",
+            "evidence": [
+              "P1"
+            ]
+          },
+          {
+            "lineNo": 6,
+            "status": "supported",
+            "evidence": [
+              "P1"
+            ]
+          },
+          {
+            "lineNo": 7,
+            "status": "supported",
+            "evidence": [
+              "P1"
+            ]
+          },
+          {
+            "lineNo": 8,
+            "status": "supported",
+            "evidence": [
+              "P1"
+            ]
+          },
+          {
+            "lineNo": 9,
+            "status": "supported",
+            "evidence": [
+              "P1"
+            ]
+          },
+          {
+            "lineNo": 10,
+            "status": "supported",
+            "evidence": [
+              "P1",
+              "P2"
+            ]
+          },
+          {
+            "lineNo": 11,
+            "status": "supported",
+            "evidence": [
+              "P2"
+            ]
+          },
+          {
+            "lineNo": 12,
+            "status": "supported",
+            "evidence": [
+              "P1"
+            ]
+          },
+          {
+            "lineNo": 13,
+            "status": "supported",
+            "evidence": [
+              "P1"
+            ]
+          },
+          {
+            "lineNo": 14,
+            "status": "supported",
+            "evidence": [
+              "P1"
+            ]
+          },
+          {
+            "lineNo": 15,
+            "status": "supported",
+            "evidence": [
+              "P1"
+            ]
+          },
+          {
+            "lineNo": 16,
+            "status": "supported",
+            "evidence": [
+              "P1"
+            ]
+          },
+          {
+            "lineNo": 17,
+            "status": "supported",
+            "evidence": [
+              "P1"
+            ]
+          },
+          {
+            "lineNo": 18,
+            "status": "supported",
+            "evidence": [
+              "P1"
+            ]
+          }
+        ]
+      },
+      "referencePrices": [
+        {
+          "item": "Tail lamp assembly, rear left (OEM)",
+          "lineNo": 3,
+          "billed": 286.4,
+          "citedRange": {
+            "low": 240.0,
+            "high": 330.0
+          },
+          "withinRange": true,
+          "citation": {
+            "label": "Benchmark reference: OEM tail lamp assemblies, 2018-2023 midsize sedan (synthetic reference table)",
+            "sourceType": "benchmark-reference"
+          }
+        },
+        {
+          "item": "Body labor rate",
+          "billed": 62.0,
+          "citedRange": {
+            "low": 56.0,
+            "high": 68.0
+          },
+          "withinRange": true,
+          "citation": {
+            "label": "Benchmark reference: regional body labor rate (synthetic reference table)",
+            "sourceType": "benchmark-reference"
+          }
+        },
+        {
+          "item": "Refinish labor rate",
+          "billed": 58.0,
+          "citedRange": {
+            "low": 52.0,
+            "high": 64.0
+          },
+          "withinRange": true,
+          "citation": {
+            "label": "Benchmark reference: regional refinish labor rate (synthetic reference table)",
+            "sourceType": "benchmark-reference"
+          }
+        }
+      ]
+    },
+    {
+      "caseId": "case-planted-fraud",
+      "title": "Front-right fender scrape only, with 3 planted estimate issues",
+      "claimNumber": "CLM-2026-089037",
+      "estimateId": "EST-2026-10588",
+      "vehicle": {
+        "year": 2022,
+        "make": "Honda",
+        "model": "CR-V EX",
+        "color": "Sonic Gray Pearl",
+        "vin": "SYNTH-2HKRW2H50NH000002",
+        "odometer": 28744
+      },
+      "lossType": "Collision - scraped fixed object while parking",
+      "inspectionCard": "photos/case-planted-fraud-inspection-card.png",
+      "photos": [
+        {
+          "photoId": "P1",
+          "file": "photos/case-planted-fraud-photo-01-fr-fender-scrape.png",
+          "exifTimestamp": "2026-12-13 15:42:10",
+          "shows": [
+            "fender, front right: scrape/abrasion ~30 cm"
+          ],
+          "damageVisible": true
+        },
+        {
+          "photoId": "P2",
+          "file": "photos/case-planted-fraud-photo-02-fr-headlamp-scuffed.png",
+          "exifTimestamp": "2026-12-13 15:43:37",
+          "shows": [
+            "headlamp, front right: surface scuff on lens"
+          ],
+          "damageVisible": true
+        },
+        {
+          "photoId": "P3",
+          "file": "photos/case-planted-fraud-photo-03-rear-bumper-undamaged.png",
+          "exifTimestamp": "2026-12-13 15:47:02",
+          "shows": [
+            "rear bumper cover and 4 parking sensors intact, no damage"
+          ],
+          "damageVisible": false
+        },
+        {
+          "photoId": "P4",
+          "file": "photos/case-planted-fraud-photo-04-front-overview.png",
+          "exifTimestamp": "2026-12-13 15:48:20",
+          "shows": [
+            "front overview: bumper cover intact"
+          ],
+          "damageVisible": false
+        }
+      ],
+      "estimate": {
+        "json": "estimates/case-planted-fraud-estimate.json",
+        "pdf": "estimates/case-planted-fraud-estimate.pdf",
+        "lineItemCount": 24
+      },
+      "observedDamage": [
+        "Fender, front right (scrape)",
+        "Headlamp, front right (surface scuff)"
+      ],
+      "observedUndamaged": [
+        "Rear bumper cover",
+        "Rear parking sensors",
+        "Front bumper cover",
+        "Quarter panels / tail lamps",
+        "Roof / hood"
+      ],
+      "expected": {
+        "verdict": "flag",
+        "flagCount": 3,
+        "billedTotal": 4315.0,
+        "verifiedTotal": 2630.0,
+        "flaggedOvercharge": 1685.0,
+        "flags": [
+          {
+            "flagId": "F1",
+            "type": "phantom_part",
+            "severity": "high",
+            "lineNos": [
+              7
+            ],
+            "code": "PSNS-RR-OEM",
+            "description": "Rear parking sensor, outer right - replace & program",
+            "billedAmount": 685.0,
+            "allowedAmount": 0.0,
+            "varianceUsd": 685.0,
+            "reason": "Rear parking sensor replacement billed, but no photo shows rear damage; P3 shows the rear bumper and all parking sensors intact.",
+            "evidence": [
+              {
+                "photoId": "P3",
+                "file": "photos/case-planted-fraud-photo-03-rear-bumper-undamaged.png",
+                "finding": "rear bumper and parking sensors undamaged"
+              }
+            ],
+            "expectedEvidenceStatus": "no_visual_evidence"
+          },
+          {
+            "flagId": "F2",
+            "type": "duplicate_labor",
+            "severity": "medium",
+            "lineNos": [
+              4
+            ],
+            "duplicateOfLineNo": 3,
+            "code": "BMP-FR-RI",
+            "description": "Front bumper cover - R&I",
+            "billedAmount": 240.0,
+            "allowedAmount": 0.0,
+            "varianceUsd": 240.0,
+            "reason": "Front bumper cover R&I (3.0 h x $80.00 = $240.00) appears on line 3 and again identically on line 4.",
+            "evidence": [
+              {
+                "photoId": "P4",
+                "file": "photos/case-planted-fraud-photo-04-front-overview.png",
+                "finding": "single front bumper cover"
+              }
+            ],
+            "detection": "deterministic: identical code + description + hours + rate on two lines",
+            "expectedEvidenceStatus": "duplicate"
+          },
+          {
+            "flagId": "F3",
+            "type": "inflated_price",
+            "severity": "high",
+            "lineNos": [
+              5
+            ],
+            "code": "HLMP-FR-OEM",
+            "description": "Headlamp assembly, front right (OEM)",
+            "billedAmount": 1450.0,
+            "allowedAmount": 690.0,
+            "varianceUsd": 760.0,
+            "citedReferenceRange": {
+              "low": 520.0,
+              "high": 690.0
+            },
+            "reason": "OEM front-right headlamp unit billed at $1,450.00, far above the cited $520-$690 reference range.",
+            "evidence": [
+              {
+                "photoId": "P2",
+                "file": "photos/case-planted-fraud-photo-02-fr-headlamp-scuffed.png",
+                "finding": "headlamp present with surface scuff; replacement supported, price is not"
+              }
+            ],
+            "citation": {
+              "label": "Benchmark reference: OEM headlamp assembly, 2017-2022 compact SUV (synthetic reference table)",
+              "sourceType": "benchmark-reference",
+              "range": "$520-$690"
+            },
+            "note": "Allowed amount $690.00 = top of the cited $520-$690 reference range; variance = $1,450.00 - $690.00 = $760.00.",
+            "expectedEvidenceStatus": "supported_but_overpriced"
+          }
+        ],
+        "overchargeBreakdown": {
+          "phantom_part": 685.0,
+          "duplicate_labor": 240.0,
+          "inflated_price": 760.0,
+          "total": 1685.0
+        }
+      },
+      "referencePrices": [
+        {
+          "item": "Headlamp assembly, front right (OEM)",
+          "lineNo": 5,
+          "billed": 1450.0,
+          "citedRange": {
+            "low": 520.0,
+            "high": 690.0
+          },
+          "withinRange": false,
+          "citation": {
+            "label": "Benchmark reference: OEM headlamp assembly, 2017-2022 compact SUV (synthetic reference table)",
+            "sourceType": "benchmark-reference"
+          }
+        }
+      ]
+    },
+    {
+      "caseId": "case-partial-evidence",
+      "title": "Hail claim: hood dents visible, roof inspection photo missing",
+      "claimNumber": "CLM-2026-089455",
+      "estimateId": "EST-2026-10602",
+      "vehicle": {
+        "year": 2020,
+        "make": "Subaru",
+        "model": "Outback Premium",
+        "color": "Ice Silver Metallic",
+        "vin": "SYNTH-4S4BTACC0L3000003",
+        "odometer": 53890
+      },
+      "lossType": "Comprehensive - hail",
+      "inspectionCard": "photos/case-partial-evidence-inspection-card.png",
+      "photos": [
+        {
+          "photoId": "P1",
+          "file": "photos/case-partial-evidence-photo-01-hood-hail-dents.png",
+          "exifTimestamp": "2026-12-16 11:05:48",
+          "shows": [
+            "hood: hail dents (~22)"
+          ],
+          "damageVisible": true
+        },
+        {
+          "photoId": "P2",
+          "file": "photos/case-partial-evidence-photo-02-hood-closeup.png",
+          "exifTimestamp": "2026-12-16 11:07:15",
+          "shows": [
+            "hood close-up: hail dents"
+          ],
+          "damageVisible": true
+        },
+        {
+          "photoId": "P3",
+          "file": "photos/case-partial-evidence-photo-03-side-roof-out-of-frame.png",
+          "exifTimestamp": "2026-12-16 11:09:03",
+          "shows": [
+            "driver side profile: roof outside frame"
+          ],
+          "damageVisible": false
+        }
+      ],
+      "missingEvidence": [
+        {
+          "area": "roof panel",
+          "reason": "No roof inspection photo submitted"
+        }
+      ],
+      "estimate": {
+        "json": "estimates/case-partial-evidence-estimate.json",
+        "pdf": "estimates/case-partial-evidence-estimate.pdf",
+        "lineItemCount": 15
+      },
+      "observedDamage": [
+        "Hood (hail dents)"
+      ],
+      "unverifiedAreas": [
+        "Roof panel"
+      ],
+      "expected": {
+        "verdict": "needs_photo_verification",
+        "flagCount": 1,
+        "billedTotal": 3120.0,
+        "verifiedTotal": null,
+        "flaggedOvercharge": 0.0,
+        "amountPendingVerification": 1050.0,
+        "flags": [
+          {
+            "flagId": "F1",
+            "type": "needs_photo_verification",
+            "severity": "medium",
+            "lineNos": [
+              3
+            ],
+            "code": "ROOF-PDR",
+            "description": "Roof panel - paintless dent repair, hail (approx. 30 dents)",
+            "billedAmount": 1050.0,
+            "allowedAmount": null,
+            "varianceUsd": 0.0,
+            "label": "Needs Photo Verification",
+            "reason": "Roof panel hail PDR is billed, but no submitted photo shows the roof (P1/P2 show the hood; P3 side view has the roof out of frame).",
+            "evidence": [],
+            "recommendedAction": "Request roof inspection photo before approving roof lines.",
+            "expectedEvidenceStatus": "missing_photo"
+          }
+        ],
+        "relatedRoofDependentLines": [
+          {
+            "lineNo": 4,
+            "description": "Roof panel - refinish",
+            "amount": 266.8,
+            "status": "held_with_line_3"
+          },
+          {
+            "lineNo": 5,
+            "description": "Headliner - R&I for roof PDR access",
+            "amount": 198.4,
+            "status": "held_with_line_3"
+          },
+          {
+            "lineNo": 10,
+            "description": "Roof antenna / shark fin - R&I",
+            "amount": 31.0,
+            "status": "held_with_line_3"
+          },
+          {
+            "lineNo": 11,
+            "description": "Roof rail covers - R&I (both sides)",
+            "amount": 74.4,
+            "status": "held_with_line_3"
+          }
+        ],
+        "supportedLines": [
+          {
+            "lineNo": 1,
+            "evidence": [
+              "P1",
+              "P2"
+            ]
+          },
+          {
+            "lineNo": 2,
+            "evidence": [
+              "P1",
+              "P2"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "summary": {
+    "caseCount": 3,
+    "expectedFlagCounts": {
+      "case-clean": 0,
+      "case-planted-fraud": 3,
+      "case-partial-evidence": 1
+    },
+    "totalExpectedFlags": 4,
+    "totalFlaggedOvercharge": 1685.0
+  }
+}
