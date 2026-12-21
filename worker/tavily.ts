@@ -1,3 +1,4 @@
+import { timeoutSignal } from "./safe";
 import { DEMO_PRICE_CITATIONS } from "../src/lib/cases";
 import type { ClaimPacket, EstimateLineItem, PriceBandCitation } from "../src/lib/types";
 
@@ -49,6 +50,7 @@ export async function fetchPriceCitationsWithTavily(
       try {
         const res = await fetch(TAVILY_SEARCH_URL, {
           method: "POST",
+          signal: timeoutSignal(),
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             api_key: apiKey,

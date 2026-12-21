@@ -27,6 +27,19 @@ const OVERLAP_PAIRS: Array<{ a: RegExp; b: RegExp; label: string }> = [
   },
 ];
 
+/** Expected line total: qty * unitPrice, plus laborHours * laborRate when a line bills a part and labor together. */
+export function expectedLineTotal(line: EstimateLineItem): number {
+  const labor = (line.laborHours ?? 0) * (line.laborRate ?? 0);
+  return round2(line.qty * line.unitPrice + labor);
+}
+
+function describeFormula(line: EstimateLineItem): string {
+  const parts: string[] = [];
+  if (line.unitPrice !== 0 || !(line.laborHours && line.laborRate)) parts.push(line.qty + " " + line.unit + " x $" + line.unitPrice.toFixed(2));
+  if (line.laborHours && line.laborRate) parts.push(line.laborHours + " hrs x $" + line.laborRate.toFixed(2));
+  return parts.join(" + ");
+}
+
 function normalizeKey(value: string): string {
   return value.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 }
@@ -68,7 +81,7 @@ export function runDeterministicAudit(params: {
   let sumBilledLines = 0;
   let sumExpectedLines = 0;
   for (const line of packet.lineItems) {
-    const expectedTotal = round2(line.qty * line.unitPrice);
+    const expectedTotal = expectedLineTotal(line);
     const billedTotal = round2(line.billedTotal);
     sumBilledLines = round2(sumBilledLines + billedTotal);
     sumExpectedLines = round2(sumExpectedLines + expectedTotal);
@@ -81,7 +94,7 @@ export function runDeterministicAudit(params: {
         rule: "math_mismatch",
         severity: diff > 0 ? "high" : "medium",
         title: `Arithmetic mismatch on ${line.opCode}`,
-        detail: `${line.qty} ${line.unit} × $${line.unitPrice.toFixed(2)} = $${expectedTotal.toFixed(2)}, but estimate bills $${billedTotal.toFixed(2)} (${diff > 0 ? "+" : ""}$${diff.toFixed(2)}).`,
+        detail: `${describeFormula(line)} = $${expectedTotal.toFixed(2)}, but estimate bills $${billedTotal.toFixed(2)} (${diff > 0 ? "+" : ""}$${diff.toFixed(2)}).`,
         dollarImpact: diff > 0 ? diff : 0,
       });
     }
@@ -207,7 +220,7 @@ export function runDeterministicAudit(params: {
   for (const line of packet.lineItems) {
     const cite = citationMap.get(line.id);
     if (!cite) continue;
-    const threshold = round2(cite.bandHigh * 1.15);
+    const threshold = round2(cite.bandHigh);
     if (line.unitPrice > threshold) {
       const unitOver = round2(line.unitPrice - cite.bandHigh);
       const totalOver = round2(unitOver * line.qty);
@@ -230,9 +243,10 @@ export function runDeterministicAudit(params: {
   let flaggedLineCount = 0;
   let reviewLineCount = 0;
   let verifiedLineCount = 0;
+  let pendingVerification = 0;
 
   for (const line of packet.lineItems) {
-    const expectedTotal = round2(line.qty * line.unitPrice);
+    const expectedTotal = expectedLineTotal(line);
     const ev = evidenceMap.get(line.id) ?? {
       lineId: line.id,
       visualStatus: "partial" as const,
@@ -254,7 +268,10 @@ export function runDeterministicAudit(params: {
         : "verified";
 
     if (status === "flagged") flaggedLineCount++;
-    else if (status === "review") reviewLineCount++;
+    else if (status === "review") {
+      reviewLineCount++;
+      if (lFindings.some((f) => f.rule === "partial_evidence")) pendingVerification = round2(pendingVerification + line.billedTotal);
+    }
     else verifiedLineCount++;
 
     lines.push({
@@ -266,6 +283,7 @@ export function runDeterministicAudit(params: {
       qty: line.qty,
       unitPrice: line.unitPrice,
       expectedTotal,
+      pricingLabel: describeFormula(line),
       billedTotal: round2(line.billedTotal),
       visualStatus: ev.visualStatus,
       visualConfidence: ev.confidence,
@@ -328,6 +346,8 @@ export function runDeterministicAudit(params: {
       claimedTotal,
       recommendedSubtotal,
       recoverableOverbilling: totalRecoverable,
+      verifiedPayable: round2(Math.max(0, claimedSubtotal - totalRecoverable)),
+      pendingVerification,
       flaggedLineCount,
       reviewLineCount,
       verifiedLineCount,

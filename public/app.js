@@ -61,7 +61,7 @@
       report.verdict === "FLAGGED_FRAUD" ? "var(--red)" : report.verdict === "NEEDS_REVIEW" ? "var(--amber)" : "var(--green)";
     $("kpi-risk").textContent = "Risk Score: " + report.riskScore + " / 100";
     $("kpi-claimed").textContent = fmtUSD(report.totals.claimedSubtotal);
-    $("kpi-recommended").textContent = "Recommended Subtotal: " + fmtUSD(report.totals.recommendedSubtotal);
+    $("kpi-recommended").textContent = "Verified payable: " + fmtUSD(report.totals.verifiedPayable != null ? report.totals.verifiedPayable : report.totals.recommendedSubtotal);
     $("kpi-recoverable").textContent = fmtUSD(report.totals.recoverableOverbilling);
     $("kpi-counts").textContent =
       report.totals.flaggedLineCount + " flagged · " + report.totals.reviewLineCount + " review · " + report.totals.verifiedLineCount + " verified";
@@ -122,7 +122,7 @@
       return '<tr class="' + rowClass + '">' +
         '<td><div class="mono"><strong>' + escapeHtml(l.lineId) + '</strong></div><div class="mono muted">' + escapeHtml(l.opCode) + "</div></td>" +
         '<td><div><strong>' + escapeHtml(l.description) + '</strong></div><div class="muted">' + escapeHtml(l.panel) + " · " + escapeHtml(l.category) + "</div></td>" +
-        '<td class="mono">' + l.qty + " × " + fmtUSD(l.unitPrice) + "</td>" +
+        '<td class="mono">' + escapeHtml(l.pricingLabel || (l.qty + " × " + fmtUSD(l.unitPrice))) + "</td>" +
         '<td class="mono"><strong>' + fmtUSD(l.billedTotal) + "</strong>" + mathNote + "</td>" +
         '<td><span class="pill ' + visPill + '">' + escapeHtml(l.visualStatus) + " (" + Math.round(l.visualConfidence * 100) + '%)</span><div class="muted" style="margin-top:4px;max-width:220px;">' + escapeHtml(l.visualRationale) + "</div></td>" +
         "<td>" + citeHtml + "</td>" +

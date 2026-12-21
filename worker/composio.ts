@@ -1,3 +1,4 @@
+import { describeError, timeoutSignal } from "./safe";
 import type { ComposioDraftResult } from "../src/lib/types";
 
 export interface ComposioEnv {
@@ -43,6 +44,7 @@ export async function createHumanApprovedAuditDraft(
   try {
     const res = await fetch(`https://backend.composio.dev/api/v2/actions/${encodeURIComponent(action)}/execute`, {
       method: "POST",
+      signal: timeoutSignal(),
       headers: {
         "x-api-key": apiKey,
         "Content-Type": "application/json",
@@ -58,7 +60,7 @@ export async function createHumanApprovedAuditDraft(
     });
 
     if (!res.ok) {
-      const errText = await res.text().catch(() => "");
+      await res.body?.cancel().catch(() => undefined);
       return {
         mode: "preview_draft",
         humanApprovalRequired: true,
@@ -68,7 +70,7 @@ export async function createHumanApprovedAuditDraft(
         subject: input.subject,
         to: input.to,
         body: input.body,
-        note: `Composio returned HTTP ${res.status} (${errText.slice(0, 120)}); returned preview draft instead. Nothing was sent.`,
+        note: `Composio returned HTTP ${res.status}; returned preview draft instead. Nothing was sent.`,
       };
     }
 
@@ -96,7 +98,7 @@ export async function createHumanApprovedAuditDraft(
       subject: input.subject,
       to: input.to,
       body: input.body,
-      note: `Composio network error (${err instanceof Error ? err.message : "unknown"}); returned preview draft. Nothing was sent.`,
+      note: `Composio network error (${describeError(err, [apiKey])}); returned preview draft. Nothing was sent.`,
     };
   }
 }

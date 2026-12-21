@@ -1,6 +1,6 @@
 {
   "name": "claimcheck",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": false,
   "type": "module",
   "description": "Evidence-grounded insurance repair estimate auditor powered by NVIDIA Nemotron 3.5 Super VL on Nebius Token Factory, deterministic checks, Tavily price citations, and Composio human-approved drafts.",
@@ -8,9 +8,10 @@
   "scripts": {
     "build:worker": "esbuild worker/index.ts --bundle --format=esm --platform=browser --target=es2022 --outfile=dist/worker.js",
     "typecheck": "tsc --noEmit",
-    "test": "tsx --test tests/audit.test.ts tests/api.test.ts",
+    "test": "tsx --test tests/audit.test.ts tests/api.test.ts tests/nebius.test.ts",
     "dev": "wrangler dev",
-    "deploy": "npm run build:worker && wrangler deploy"
+    "deploy": "npm run build:worker && wrangler deploy",
+    "smoke": "node scripts/live-smoke.mjs"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^4.20250501.0",

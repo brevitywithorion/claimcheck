@@ -1,5 +1,95 @@
 import { DEMO_VISUAL_EVIDENCE } from "../src/lib/cases";
 import type { ClaimPacket, NebiusVisionResult, VisualEvidenceItem, VisualStatus } from "../src/lib/types";
+import { describeError, timeoutSignal } from "./safe";
+
+export interface NebiusEnv {
+  /** Static assets binding, used to inline bundled claim photos as base64 data URIs for live vision. */
+  ASSETS?: Fetcher;
+}
+
+export interface NebiusCallOptions {
+  /** Request origin, used to resolve same-origin photo paths. */
+  origin?: string;
+  ASSETS?: Fetcher;
+}
+
+/** Per-image inline cap (raw bytes). Larger images fall back to an absolute URL. */
+const MAX_INLINE_IMAGE_BYTES = 4 * 1024 * 1024;
+const MAX_LIVE_IMAGES = 8;
+
+function bytesToBase64(bytes: Uint8Array): string {
+  let binary = "";
+  const chunk = 0x8000;
+  for (let i = 0; i < bytes.length; i += chunk) {
+    binary += String.fromCharCode(...bytes.subarray(i, i + chunk));
+  }
+  return btoa(binary);
+}
+
+function sniffImageMime(bytes: Uint8Array, fallback: string | null): string {
+  if (bytes.length > 3 && bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e && bytes[3] === 0x47) return "image/png";
+  if (bytes.length > 2 && bytes[0] === 0xff && bytes[1] === 0xd8) return "image/jpeg";
+  if (bytes.length > 11 && bytes[8] === 0x57 && bytes[9] === 0x45 && bytes[10] === 0x42 && bytes[11] === 0x50) return "image/webp";
+  return fallback && fallback.startsWith("image/") ? fallback.split(";")[0] : "image/png";
+}
+
+async function toDataUri(res: Response): Promise<string | null> {
+  if (!res.ok) return null;
+  const buf = new Uint8Array(await res.arrayBuffer());
+  if (buf.byteLength === 0 || buf.byteLength > MAX_INLINE_IMAGE_BYTES) return null;
+  const mime = sniffImageMime(buf, res.headers.get("content-type"));
+  return "data:" + mime + ";base64," + bytesToBase64(buf);
+}
+
+export interface ResolvedImage {
+  photoId: string;
+  url: string;
+  source: "upload_data_uri" | "bundled_asset_inline" | "remote_fetch_inline" | "absolute_url";
+}
+
+/**
+ * Resolve a claim photo to an image the model can see:
+ * - user uploads (data: URIs) are passed through;
+ * - bundled benchmark photos (/media/...) are read from the ASSETS binding and inlined as base64;
+ * - absolute https URLs are fetched and inlined, falling back to the URL itself.
+ */
+export async function resolvePhotoImage(
+  photo: ClaimPacket["photos"][number],
+  opts: NebiusCallOptions,
+): Promise<ResolvedImage | null> {
+  if (photo.dataUrl && photo.dataUrl.startsWith("data:image/")) {
+    return { photoId: photo.id, url: photo.dataUrl, source: "upload_data_uri" };
+  }
+  const raw = photo.url || (photo.dataUrl && photo.dataUrl.startsWith("https://") ? photo.dataUrl : undefined);
+  if (!raw) return null;
+  if (raw.startsWith("data:image/")) return { photoId: photo.id, url: raw, source: "upload_data_uri" };
+
+  if (raw.startsWith("/") && !raw.startsWith("//")) {
+    if (opts.ASSETS && opts.origin) {
+      try {
+        const res = await opts.ASSETS.fetch(new Request(opts.origin.replace(/\/+$/, "") + raw));
+        const uri = await toDataUri(res);
+        if (uri) return { photoId: photo.id, url: uri, source: "bundled_asset_inline" };
+      } catch {
+        // fall through to absolute URL
+      }
+    }
+    if (opts.origin) return { photoId: photo.id, url: opts.origin.replace(/\/+$/, "") + raw, source: "absolute_url" };
+    return null;
+  }
+
+  if (raw.startsWith("https://")) {
+    try {
+      const res = await fetch(raw, { signal: timeoutSignal() });
+      const uri = await toDataUri(res);
+      if (uri) return { photoId: photo.id, url: uri, source: "remote_fetch_inline" };
+    } catch {
+      // fall back to passing the URL
+    }
+    return { photoId: photo.id, url: raw, source: "absolute_url" };
+  }
+  return null;
+}
 
 export interface NebiusEnv {
   NEBIUS_API_KEY?: string;
@@ -22,6 +112,8 @@ function normalizeStatus(value: unknown): VisualStatus {
 export async function analyzeClaimPhotosWithNebius(
   packet: ClaimPacket,
   env: NebiusEnv,
+  origin?: string,
+  assets?: Fetcher,
 ): Promise<NebiusVisionResult> {
   const started = Date.now();
   const baseUrl = (env.NEBIUS_BASE_URL || DEFAULT_BASE_URL).replace(/\/+$/, "");
@@ -51,24 +143,21 @@ export async function analyzeClaimPhotosWithNebius(
     },
   ];
 
-  for (const photo of packet.photos) {
-    const imageUrl = photo.dataUrl || photo.url;
-    if (imageUrl && (imageUrl.startsWith("https://") || imageUrl.startsWith("data:image/"))) {
-      content.push({
-        type: "image_url",
-        image_url: { url: imageUrl },
-      });
-    } else {
-      content.push({
-        type: "text",
-        text: `Photo [${photo.id}] (${photo.label}, angle: ${photo.angle}): ${photo.caption}`,
-      });
-    }
+  // Multimodal input: every claim photo is attached as an image_url content part (base64 data URI when possible).
+  const resolved: ResolvedImage[] = [];
+  for (const photo of packet.photos.slice(0, MAX_LIVE_IMAGES)) {
+    const img = await resolvePhotoImage(photo, { origin, ASSETS: assets });
+    if (img) resolved.push(img);
+    const caption = "Photo [" + photo.id + "] (" + photo.label + (photo.angle ? ", angle: " + photo.angle : "") + ")" + (photo.caption ? ": " + photo.caption : "");
+    content.push({ type: "text", text: img ? caption : caption + " [image unavailable]" });
+    if (img) content.push({ type: "image_url", image_url: { url: img.url } });
   }
+  const inlineCount = resolved.filter((r) => r.source !== "absolute_url").length;
 
   try {
     const response = await fetch(endpoint, {
       method: "POST",
+      signal: timeoutSignal(),
       headers: {
         Authorization: `Bearer ${apiKey}`,
         "Content-Type": "application/json",
@@ -93,11 +182,11 @@ export async function analyzeClaimPhotosWithNebius(
     });
 
     if (!response.ok) {
-      const errText = await response.text().catch(() => "");
+      await response.body?.cancel().catch(() => undefined);
       const fallback = buildDemoVisionResult(packet, model, endpoint, started);
       return {
         ...fallback,
-        note: `Nebius Token Factory returned HTTP ${response.status} (${errText.slice(0, 120)}); fell back to demo evidence evaluation.`,
+        note: `Nebius Token Factory returned HTTP ${response.status}; fell back to demo evidence evaluation.`,
       };
     }
 
@@ -133,14 +222,16 @@ export async function analyzeClaimPhotosWithNebius(
       model,
       endpoint,
       latencyMs: Math.max(1, Date.now() - started),
-      note: `Live multimodal inference via Nebius Token Factory (${model}, direct API).`,
+      note: `Live multimodal inference via Nebius Token Factory (${model}, direct API): ${resolved.length} image_url part(s) sent (${inlineCount} inlined as base64).`,
       evidence,
+      imagesSent: resolved.length,
+      imagesInlined: inlineCount,
     };
   } catch (err) {
     const fallback = buildDemoVisionResult(packet, model, endpoint, started);
     return {
       ...fallback,
-      note: `Nebius live call error (${err instanceof Error ? err.message : "network error"}); fell back to demo mode.`,
+      note: `Nebius live call error (${describeError(err, [apiKey])}); fell back to demo mode.`,
     };
   }
 }

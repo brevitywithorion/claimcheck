@@ -32,6 +32,32 @@ LLMs should not do arithmetic or silently send external communications. ClaimChe
 
 ---
 
+## Default Workbench Cases (penny-aligned with the bundled benchmark kit)
+
+The interactive workbench ships with the 3 bundled benchmark packets from public/media/benchmark-cases.json (plus custom photo + CSV/JSON upload). POST /api/audit accepts the scenario name, the benchmark case id, or the claim number.
+
+| Case | Packet | Result |
+| --- | --- | --- |
+| planted_fraud / case-planted-fraud | CLM-2026-089037, 2022 Honda CR-V EX (24 lines) | FLAGGED_FRAUD: $4,315.00 billed, $1,685.00 flagged overcharge, $2,630.00 verified payable. Three flags: phantom rear parking sensor (line 7, $685.00), duplicate front bumper cover R&I (line 4 repeats line 3, $240.00), inflated OEM front-right headlamp (line 5, $1,450.00 vs cited $520-$690 cap = $760.00). |
+| clean_claim / case-clean | CLM-2026-088412, 2021 Toyota Camry SE (18 lines) | PASS: $1,840.00 billed, $1,840.00 verified, 0 flags. |
+| partial_evidence / case-partial-evidence | CLM-2026-089455, 2020 Subaru Outback Premium (15 lines) | NEEDS_REVIEW: $3,120.00 billed, 1 flag (Needs Photo Verification on roof PDR, line 3, $1,050.00 pending). |
+
+Line totals follow the benchmark formula: qty * unitPrice + laborHours * laborRate.
+
+## Production Hardening
+
+- Security headers on every response (static and API): X-Content-Type-Options: nosniff, Referrer-Policy: strict-origin-when-cross-origin, X-Frame-Options: SAMEORIGIN; Cache-Control: no-store on /api/*.
+- /api/* request bodies are capped at 2 MiB (413 above the cap); invalid JSON, non-object JSON, and malformed packets return 400; wrong methods return 405 with an Allow header; unknown routes return 404.
+- Nebius, Tavily, and Composio calls use AbortSignal.timeout (20 s). Upstream error bodies are never echoed, and configured secret values are redacted from any error text returned to clients.
+- Live mode is genuinely multimodal: when NEBIUS_API_KEY is set, every claim photo is sent to nvidia/Nemotron-3.5-Super-VL as an image_url content part. Bundled benchmark photos (/media/...) are read from the Worker static-assets binding and inlined as base64 data URIs, user uploads are forwarded as their base64 data URIs, and absolute https photo URLs are fetched and inlined (falling back to the URL). The audit report's Nebius note states how many image_url parts were sent. Enable with: npx wrangler secret put NEBIUS_API_KEY.
+
+## Live Smoke Test
+
+    node scripts/live-smoke.mjs https://claimcheck.ahflipper.workers.dev
+    # or: npm run smoke
+
+Checks the landing page, 30 s video, benchmark manifest, /api/health, all 3 audit cases (exact $1,685 flagged on planted_fraud, 0 flags on clean, NEEDS_REVIEW on partial), draft-only Composio note, and the 400/405/413/404 guards.
+
 ## Bundled Synthetic Benchmark Kit (public/media/)
 
 - **30-Second Sample Video:** public/media/claimcheck-sample-30s.mp4 (30.0s, H.264)

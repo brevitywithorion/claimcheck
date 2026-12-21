@@ -10,6 +10,11 @@ export interface EstimateLineItem {
   unit: string;
   unitPrice: number;
   billedTotal: number;
+  /** Optional labor component when a line bills both a part and labor: lineTotal = qty*unitPrice + laborHours*laborRate */
+  laborHours?: number;
+  laborRate?: number;
+  /** Original estimate category label (e.g. "Materials", "Sublet") when imported from an estimate */
+  estimateCategory?: string;
   partNumber?: string;
 }
 
@@ -34,6 +39,8 @@ export interface ClaimPhoto {
 
 export interface ClaimPacket {
   claimId: string;
+  /** Benchmark kit case id (e.g. "case-planted-fraud") when sourced from public/media/benchmark-cases.json */
+  benchmarkCaseId?: string;
   title: string;
   scenario: "planted_fraud" | "clean_claim" | "partial_evidence" | "custom";
   vehicle: {
@@ -47,6 +54,8 @@ export interface ClaimPacket {
   shopName: string;
   shopLocation: string;
   estimateDate: string;
+  inspectionCard?: string;
+  estimatePdf?: string;
   taxRate: number;
   claimedSubtotal?: number;
   claimedTotal?: number;
@@ -72,6 +81,10 @@ export interface NebiusVisionResult {
   latencyMs: number;
   note: string;
   evidence: VisualEvidenceItem[];
+  /** Number of image_url content parts sent to Nemotron VL (live mode). */
+  imagesSent?: number;
+  /** Of imagesSent, how many were inlined as base64 data URIs. */
+  imagesInlined?: number;
 }
 
 export interface PriceBandCitation {
@@ -117,6 +130,8 @@ export interface LineAuditSummary {
   qty: number;
   unitPrice: number;
   expectedTotal: number;
+  /** Human-readable pricing formula, e.g. "3 hrs x $80.00" or "1 ea x $548.00 + 2 hrs x $68.50" */
+  pricingLabel?: string;
   billedTotal: number;
   visualStatus: VisualStatus;
   visualConfidence: number;
@@ -138,6 +153,10 @@ export interface AuditReport {
     claimedTotal: number;
     recommendedSubtotal: number;
     recoverableOverbilling: number;
+    /** claimedSubtotal - recoverableOverbilling (verified payable amount) */
+    verifiedPayable: number;
+    /** Sum of billed amounts on lines awaiting supplemental photo evidence (not counted as overcharge) */
+    pendingVerification: number;
     flaggedLineCount: number;
     reviewLineCount: number;
     verifiedLineCount: number;
