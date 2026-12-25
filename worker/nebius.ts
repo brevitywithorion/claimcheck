@@ -132,6 +132,12 @@ export async function analyzeClaimPhotosWithNebius(
       text: [
         "You are ClaimCheck's visual evidence auditor powered by NVIDIA Nemotron 3.5 Super VL.",
         "Inspect the claim photos and evaluate whether each repair-estimate line item is visually corroborated.",
+        "Status definitions (apply strictly):",
+        "- uncorroborated: ONLY when the photos or the incident summary positively contradict the line, e.g. the line is for a part or area that is shown or listed as undamaged, or is on the opposite end of the vehicle from the documented impact. Do NOT use uncorroborated merely because an item is not individually visible.",
+        "- partial: ONLY a line that charges for repairing or replacing damage on a panel that no submitted photo shows (for example, hail dent repair on a roof that is outside every photo). Supporting operations tied to that panel (its refinish, R&I of parts on it for access, antenna or rail removal, seam sealer) and procedural or consumable lines are corroborated, not partial.",
+        "- corroborated: everything else, including repair, refinish, blend, R&I, and aiming operations on or adjacent to a damaged panel, and procedural or consumable lines (diagnostics, scans, paint materials, supplies, masking, detailing, alignment checks) that are consistent with the documented damage.",
+        "- Blending paint on an adjacent panel is a normal refinish step next to a repaired panel; it is corroborated even when the adjacent panel itself is listed as undamaged.",
+        "- Judge duplicates and prices separately; do not mark a line uncorroborated just because it repeats another line or looks expensive.",
         "Return STRICT JSON only (no markdown fences) with shape:",
         '{"evidence":[{"lineId":"L1","visualStatus":"corroborated|uncorroborated|partial","confidence":0.95,"observedDamage":"short fact","photoId":"P1","rationale":"one concise sentence"}]}',
         "",
@@ -165,7 +171,7 @@ export async function analyzeClaimPhotosWithNebius(
       body: JSON.stringify({
         model,
         temperature: 0.1,
-        max_tokens: 8000,
+        max_tokens: 16000,
         response_format: { type: "json_object" },
         messages: [
           {
