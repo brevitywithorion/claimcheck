@@ -54,7 +54,7 @@ describe("Nebius Token Factory live multimodal request", () => {
     const result = await analyzeClaimPhotosWithNebius(packet, { NEBIUS_API_KEY: "test-key-not-real", ASSETS: assets }, ORIGIN, assets);
 
     assert.equal(calls.length, 1);
-    assert.equal(calls[0].url, "https://api.studio.nebius.com/v1/chat/completions");
+    assert.equal(calls[0].url, "https://api.tokenfactory.nebius.com/v1/chat/completions");
     assert.equal(calls[0].body.model, "nvidia/Nemotron-3.5-Super-VL");
     const parts = calls[0].body.messages[1].content as Array<any>;
     const images = parts.filter((p) => p.type === "image_url");

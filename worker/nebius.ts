@@ -97,7 +97,7 @@ export interface NebiusEnv {
   NEBIUS_BASE_URL?: string;
 }
 
-const DEFAULT_BASE_URL = "https://api.studio.nebius.com/v1";
+const DEFAULT_BASE_URL = "https://api.tokenfactory.nebius.com/v1";
 const DEFAULT_MODEL = "nvidia/Nemotron-3.5-Super-VL";
 
 function normalizeStatus(value: unknown): VisualStatus {

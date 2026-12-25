@@ -15,7 +15,7 @@ ClaimCheck links every repair-estimate line item directly to claim photo evidenc
 LLMs should not do arithmetic or silently send external communications. ClaimCheck separates multimodal visual reasoning from deterministic financial enforcement:
 
 1. **Direct Nebius Token Factory Vision Grounding (worker/nebius.ts)**
-   - Calls POST https://api.studio.nebius.com/v1/chat/completions directly with model nvidia/Nemotron-3.5-Super-VL (no router).
+   - Calls POST https://api.tokenfactory.nebius.com/v1/chat/completions directly with model nvidia/Nemotron-3.5-Super-VL (no router).
    - Evaluates each estimate line item against submitted claim photos and returns structured visual status (corroborated, uncorroborated, partial), confidence score, and rationale.
    - Runs in a clearly labeled demo mode when NEBIUS_API_KEY is not configured, and switches seamlessly to live multimodal inference once the secret is set.
 2. **Deterministic Audit Engine (src/lib/audit.ts)**

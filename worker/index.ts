@@ -200,7 +200,7 @@ export async function handleApiRequest(request: Request, env: Env): Promise<Resp
           configured: Boolean(env.NEBIUS_API_KEY?.trim()),
           mode: env.NEBIUS_API_KEY?.trim() ? "live" : "demo",
           model: env.NEBIUS_MODEL || "nvidia/Nemotron-3.5-Super-VL",
-          endpoint: (env.NEBIUS_BASE_URL || "https://api.studio.nebius.com/v1").replace(/\/+$/, "") + "/chat/completions",
+          endpoint: (env.NEBIUS_BASE_URL || "https://api.tokenfactory.nebius.com/v1").replace(/\/+$/, "") + "/chat/completions",
         },
         tavily: {
           configured: Boolean(env.TAVILY_API_KEY?.trim()),

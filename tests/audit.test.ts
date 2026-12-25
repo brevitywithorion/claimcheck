@@ -9,7 +9,7 @@ function makeVision(claimId: string): NebiusVisionResult {
   return {
     mode: "demo",
     model: "nvidia/Nemotron-3.5-Super-VL",
-    endpoint: "https://api.studio.nebius.com/v1/chat/completions",
+    endpoint: "https://api.tokenfactory.nebius.com/v1/chat/completions",
     latencyMs: 15,
     note: "test",
     evidence: DEMO_VISUAL_EVIDENCE[claimId] ?? [],
@@ -111,7 +111,7 @@ describe("ClaimCheck deterministic audit engine — rule coverage", () => {
   const vision = (ids: string[]): NebiusVisionResult => ({
     mode: "demo",
     model: "nvidia/Nemotron-3.5-Super-VL",
-    endpoint: "https://api.studio.nebius.com/v1/chat/completions",
+    endpoint: "https://api.tokenfactory.nebius.com/v1/chat/completions",
     latencyMs: 5,
     note: "test",
     evidence: ids.map((lineId) => ({ lineId, visualStatus: "corroborated" as const, confidence: 0.9, observedDamage: "ok", rationale: "ok" })),
