@@ -1,6 +1,6 @@
 import { DEMO_VISUAL_EVIDENCE } from "../src/lib/cases";
 import type { ClaimPacket, NebiusVisionResult, VisualEvidenceItem, VisualStatus } from "../src/lib/types";
-import { describeError, timeoutSignal } from "./safe";
+import { describeError, NEBIUS_TIMEOUT_MS, timeoutSignal } from "./safe";
 
 export interface NebiusEnv {
   /** Static assets binding, used to inline bundled claim photos as base64 data URIs for live vision. */
@@ -157,7 +157,7 @@ export async function analyzeClaimPhotosWithNebius(
   try {
     const response = await fetch(endpoint, {
       method: "POST",
-      signal: timeoutSignal(),
+      signal: timeoutSignal(NEBIUS_TIMEOUT_MS),
       headers: {
         Authorization: `Bearer ${apiKey}`,
         "Content-Type": "application/json",
@@ -165,7 +165,7 @@ export async function analyzeClaimPhotosWithNebius(
       body: JSON.stringify({
         model,
         temperature: 0.1,
-        max_tokens: 1400,
+        max_tokens: 8000,
         response_format: { type: "json_object" },
         messages: [
           {
@@ -231,7 +231,7 @@ export async function analyzeClaimPhotosWithNebius(
     const fallback = buildDemoVisionResult(packet, model, endpoint, started);
     return {
       ...fallback,
-      note: `Nebius live call error (${describeError(err, [apiKey])}); fell back to demo mode.`,
+      note: `Nebius live call error (${describeError(err, [apiKey], NEBIUS_TIMEOUT_MS)}); fell back to demo mode.`,
     };
   }
 }

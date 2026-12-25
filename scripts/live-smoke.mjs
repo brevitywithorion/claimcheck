@@ -4,6 +4,7 @@
 const base = (process.argv[2] || process.env.CLAIMCHECK_URL || "https://claimcheck.ahflipper.workers.dev").replace(/\/+$/, "");
 let passed = 0;
 let failed = 0;
+let tavilyMode = "?";
 
 function check(name, cond, detail = "") {
   if (cond) {
@@ -48,6 +49,7 @@ console.log("ClaimCheck live smoke test against " + base);
   check("GET /api/health Cache-Control: no-store", res.headers.get("cache-control") === "no-store");
   check("GET /api/health security headers", res.headers.get("x-content-type-options") === "nosniff" && res.headers.get("x-frame-options") === "SAMEORIGIN");
   const n = body.providers?.nebius ?? {};
+  tavilyMode = body.providers?.tavily?.mode ?? "?";
   console.log("        providers: nebius=" + (n.mode ?? "?") + " (" + (n.model ?? "?") + "), tavily=" + (body.providers?.tavily?.mode ?? "?") + ", composio=" + (body.providers?.composio?.mode ?? "?"));
 }
 
@@ -64,11 +66,31 @@ async function audit(caseId) {
   check("POST /api/audit planted_fraud -> 200", status === 200, "HTTP " + status);
   check("planted_fraud verdict FLAGGED_FRAUD", report.verdict === "FLAGGED_FRAUD", report.verdict);
   check("planted_fraud billed $4,315.00", t.claimedSubtotal === 4315, String(t.claimedSubtotal));
-  check("planted_fraud flagged overcharge $1,685.00", t.recoverableOverbilling === 1685, String(t.recoverableOverbilling));
-  check("planted_fraud verified payable $2,630.00", t.verifiedPayable === 2630, String(t.verifiedPayable));
-  check("planted_fraud exactly 3 flags", (report.findings ?? []).length === 3, rules);
-  const impacts = Object.fromEntries((report.findings ?? []).map((f) => [f.rule, f.dollarImpact]));
-  check("phantom sensor $685 + duplicate labor $240 + inflated headlamp $760", impacts.uncorroborated_item === 685 && impacts.duplicate_labor === 240 && impacts.inflated_price === 760);
+  const findings = report.findings ?? [];
+  const impacts = Object.fromEntries(findings.map((f) => [f.rule, f.dollarImpact]));
+  const lineImpact = (rule, lineId) => findings.find((f) => f.rule === rule && f.lineId === lineId)?.dollarImpact;
+  if (tavilyMode === "live") {
+    // Live Tavily returns current market price bands, so the inflated-headlamp amount can differ
+    // from the cached demo band. Check the structure instead of the cached dollar figures.
+    const flagged = Number(t.recoverableOverbilling);
+    const verified = Number(t.verifiedPayable);
+    const inflated = Number(impacts.inflated_price);
+    check("planted_fraud (live Tavily) exactly 3 flags", findings.length === 3, rules);
+    check("planted_fraud (live Tavily) L4 duplicate labor $240.00", lineImpact("duplicate_labor", "L4") === 240, String(lineImpact("duplicate_labor", "L4")));
+    check("planted_fraud (live Tavily) L7 phantom sensor $685.00", lineImpact("uncorroborated_item", "L7") === 685, String(lineImpact("uncorroborated_item", "L7")));
+    check("planted_fraud (live Tavily) L5 inflated headlamp > $0", lineImpact("inflated_price", "L5") > 0, String(lineImpact("inflated_price", "L5")));
+    check(
+      "planted_fraud (live Tavily) flagged = $685 + $240 + inflated headlamp",
+      Math.abs(flagged - (685 + 240 + inflated)) < 0.005,
+      flagged + " vs " + (685 + 240 + inflated).toFixed(2)
+    );
+    check("planted_fraud (live Tavily) flagged + verified === billed $4,315.00", Math.abs(flagged + verified - 4315) < 0.005, flagged + " + " + verified);
+  } else {
+    check("planted_fraud flagged overcharge $1,685.00", t.recoverableOverbilling === 1685, String(t.recoverableOverbilling));
+    check("planted_fraud verified payable $2,630.00", t.verifiedPayable === 2630, String(t.verifiedPayable));
+    check("planted_fraud exactly 3 flags", findings.length === 3, rules);
+    check("phantom sensor $685 + duplicate labor $240 + inflated headlamp $760", impacts.uncorroborated_item === 685 && impacts.duplicate_labor === 240 && impacts.inflated_price === 760);
+  }
 }
 {
   const { status, report } = await audit("clean_claim");
